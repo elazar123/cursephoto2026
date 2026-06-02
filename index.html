@@ -87,18 +87,17 @@
             gap: 1.5rem;
             padding-bottom: 2rem;
             padding-top: 1rem;
-            scrollbar-width: none; /* Firefox */
+            scrollbar-width: none;
             scroll-behavior: smooth;
         }
         .carousel-container::-webkit-scrollbar {
-            display: none; /* Safari and Chrome */
+            display: none;
         }
         .carousel-item {
             scroll-snap-align: center;
             flex-shrink: 0;
         }
 
-        /* Scroll Buttons */
         .scroll-btn {
             background: rgba(255,255,255,0.1);
             backdrop-filter: blur(5px);
@@ -202,7 +201,6 @@
                 <button onclick="scrollCarousel('shortsCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
                 
                 <div id="shortsCarousel" class="carousel-container px-14">
-                    <!-- Iterating over the shorts provided -->
                     <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
                         <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/oT5veXtaS5Y" allowfullscreen></iframe></div>
                     </div>
@@ -221,7 +219,7 @@
                 </div>
             </div>
 
-            <!-- Carousel 3: Local Images (From the Folder) -->
+            <!-- Carousel 3: Local Images (Fixed to .png and expanded) -->
             <div class="relative reveal">
                 <h3 class="text-3xl font-bold text-white mb-6 pr-4"><i class="fa-solid fa-camera-retro text-accentRed mr-2 ml-2"></i>גלריית תמונות מהשטח</h3>
                 <p class="text-gray-400 mb-4 pr-4">הצצה אל מאחורי הקלעים ורמת הגימור של הסטילס שלנו.</p>
@@ -229,25 +227,44 @@
                 <button onclick="scrollCarousel('imagesCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
                 
                 <div id="imagesCarousel" class="carousel-container px-14">
-                    <!-- Image Cards pointing to the 'images' folder you will create -->
                     <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
                         <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
-                            <img src="images/1.jpg" alt="הפקת שטח 1" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=800&auto=format&fit=crop';">
+                            <img src="images/1.png" alt="הפקת שטח 1" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=800&auto=format&fit=crop';">
                         </div>
                     </div>
                     <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
                         <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
-                            <img src="images/2.jpg" alt="הפקת שטח 2" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516224498413-84ecf3a1e7fc?w=800&auto=format&fit=crop';">
+                            <img src="images/2.png" alt="הפקת שטח 2" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516224498413-84ecf3a1e7fc?w=800&auto=format&fit=crop';">
                         </div>
                     </div>
                     <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
                         <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
-                            <img src="images/3.jpg" alt="הפקת שטח 3" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?w=800&auto=format&fit=crop';">
+                            <img src="images/3.png" alt="הפקת שטח 3" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?w=800&auto=format&fit=crop';">
                         </div>
                     </div>
                     <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
                         <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
-                            <img src="images/4.jpg" alt="הפקת שטח 4" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop';">
+                            <img src="images/4.png" alt="הפקת שטח 4" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/5.png" alt="הפקת שטח 5" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/6.png" alt="הפקת שטח 6" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516224498413-84ecf3a1e7fc?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/7.png" alt="הפקת שטח 7" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/8.png" alt="הפקת שטח 8" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop';">
                         </div>
                     </div>
                 </div>
@@ -263,7 +280,6 @@
                 <div class="w-48 h-2 bg-gradient-to-r from-accentBlue to-accentRed mx-auto rounded-full mb-6"></div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 10 Modules remain the same structure as previous for brevity -->
                 <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentBlue"><i class="fa-solid fa-satellite-dish"></i></div><h3 class="text-3xl font-black mb-4 text-white">01. הקמת הסט</h3><p class="text-lg text-gray-400 font-medium">ניהול אופרציית שידור חי, חיבורי מולטי-קאם, עבודה מול נתבים.</p></div>
                 <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentRed"><i class="fa-solid fa-crop-simple"></i></div><h3 class="text-3xl font-black mb-4 text-white">02. קומפוזיציה</h3><p class="text-lg text-gray-400 font-medium">הבנת שפת המצלמה. איך בונים פריים שמספר סיפור והבדלי חיתוכים לסושיאל.</p></div>
                 <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-yellow-400"><i class="fa-solid fa-sun"></i></div><h3 class="text-3xl font-black mb-4 text-white">03. אפקט הוואו</h3><p class="text-lg text-gray-400 font-medium">משחקי עומק שדה, שליטה בתאורה, ואיך להוציא חומרים עוצרי נשימה.</p></div>
@@ -343,12 +359,9 @@
             setTimeout(() => { modal.classList.add('hidden'); }, 300);
         }
 
-        // JS Logic for the Carousels scrolling
         function scrollCarousel(containerId, direction) {
             const container = document.getElementById(containerId);
-            // Scroll amount based on container width
-            const scrollAmount = window.innerWidth > 768 ? 600 : 300; 
-            // In RTL, left scroll behaves backwards in standard JS, so we multiply by -1 for RTL logic
+            const scrollAmount = window.innerWidth > 768 ? 600 : 300;
             container.scrollBy({ left: direction * scrollAmount * -1, behavior: 'smooth' });
         }
     </script>
