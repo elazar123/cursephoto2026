@@ -118,7 +118,6 @@
             transform: translateY(0);
         }
 
-        /* Image hover zoom */
         .img-zoom {
             transition: transform 0.5s ease;
         }
@@ -138,12 +137,12 @@
             <h2 class="text-4xl font-black text-white mb-2 uppercase text-3d">10 מקומות בלבד</h2>
             <p class="text-gray-300 mb-6 text-xl">ההרשמה נסגרת ברגע שהנבחרת מלאה.</p>
             <div class="bg-black/50 border border-gray-700 rounded-2xl p-6 mb-8">
-                <p class="text-white font-bold text-2xl">מחיר השתתפות:</p>
-                <p class="text-6xl font-black text-white mt-2 drop-shadow-[0_0_10px_rgba(255,42,95,0.8)]">800 ₪</p>
-                <p class="text-lg text-gray-400 mt-2">השקעה שחוזרת מיד באירוע הראשון.</p>
+                <p class="text-white font-bold text-2xl">מוכנים לעלות רמה?</p>
+                <p class="text-4xl font-black text-white mt-2 drop-shadow-[0_0_10px_rgba(255,42,95,0.8)]">השאירו פרטים עכשיו</p>
+                <p class="text-lg text-gray-400 mt-2">ונחזור אליכם עם כל המידע והלוגיסטיקה.</p>
             </div>
-            <a href="https://wa.me/972525624350?text=היי%20אלעזר,%20אני%20רוצה%20את%20המקום%20שלי%20במחנה%20האימונים!" target="_blank" class="block w-full py-5 bg-[#25d366] text-black font-black text-3xl rounded-full hover:bg-[#1ebe57] transition shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-105">
-                <i class="fa-brands fa-whatsapp mr-2"></i> שלח הודעה ושריין
+            <a href="https://wa.me/972525624350?text=היי%20אלעזר,%20אני%20רוצה%20לשמוע%20פרטים%20על%20מחנה%20האימונים!" target="_blank" class="block w-full py-5 bg-[#25d366] text-black font-black text-3xl rounded-full hover:bg-[#1ebe57] transition shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-105">
+                <i class="fa-brands fa-whatsapp mr-2"></i> שלח הודעה וקבל פרטים
             </a>
         </div>
     </div>
@@ -166,7 +165,7 @@
             </div>
             <h1 class="text-7xl md:text-9xl text-3d leading-tight mb-6">להכנס צלם.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-accentBlue to-accentRed drop-shadow-[0_0_10px_rgba(0,225,255,0.5)]">לצאת מאסטר.</span></h1>
             <p class="text-2xl md:text-4xl text-gray-200 font-light mt-8 mb-12 max-w-4xl mx-auto leading-relaxed">
-                יומיים מסיביים מבוססי שטח. בלי תיאוריות משעממות.<br>
+                מחנה אימונים מסיבי מבוסס שטח. בלי תיאוריות משעממות.<br>
                 <b class="text-white font-bold bg-white/10 px-4 py-2 rounded-lg inline-block mt-4">המטרה: שתדע להרוויח אלפי שקלים לאירוע.</b>
             </p>
             <button onclick="openModal()" class="btn-mega text-white font-black text-3xl px-14 py-6 rounded-full uppercase tracking-wider inline-flex items-center gap-4">
@@ -262,7 +261,6 @@
                 <button onclick="scrollCarousel('imagesCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
                 
                 <div id="imagesCarousel" class="carousel-container px-14 pb-8">
-                    <!-- Note the vertical aspect ratio (aspect-[4/5]), the cursor-pointer, and onclick function -->
                     <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2 cursor-pointer" onclick="openImageModal('images/1.png')">
                         <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/5] relative">
                             <img src="images/1.png" alt="הפקת שטח 1" class="img-zoom w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516224498413-84ecf3a1e7fc?w=800&auto=format&fit=crop';">
@@ -372,9 +370,9 @@
     <section class="py-32 px-4 text-center relative z-10 flex flex-col items-center">
         <div class="max-w-5xl mx-auto reveal">
             <h2 class="text-7xl md:text-9xl font-black text-white mb-6 uppercase text-3d">הנבחרת מחכה</h2>
-            <p class="text-3xl text-gray-300 mb-12 font-medium">800 ₪ בלבד. 10 מקומות. יום אימון שמשנה קריירה.</p>
+            <p class="text-3xl text-gray-300 mb-12 font-medium">10 מקומות בלבד. מחנה אימונים שישנה לכם את הקריירה.</p>
             <button onclick="openModal()" class="btn-mega text-white font-black text-4xl px-16 py-8 rounded-full uppercase tracking-widest hover:scale-110 transition-transform duration-300 shadow-[0_0_50px_rgba(255,42,95,0.8)]">
-                סגור לי מקום עכשיו!
+                שריון מקום בנבחרת!
             </button>
         </div>
     </section>
@@ -412,7 +410,6 @@
             setTimeout(() => { modal.classList.add('hidden'); }, 300);
         }
 
-        // JS Logic for Image Lightbox (Popup)
         function openImageModal(src) {
             lightboxImage.src = src;
             imageModal.classList.remove('hidden');
