@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>מחנה אימונים לצלמים | נבחרת ההפקות</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
@@ -34,7 +31,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Moving Gradient Background */
         .bg-animated {
             background: linear-gradient(-45deg, #09090b, #1a0b1c, #0b1120, #09090b);
             background-size: 400% 400%;
@@ -46,26 +42,16 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* True 3D Text */
         .text-3d {
             font-weight: 900;
             color: #ffffff;
             text-shadow: 
-                0 1px 0 #cccccc, 
-                0 2px 0 #c9c9c9, 
-                0 3px 0 #bbb, 
-                0 4px 0 #b9b9b9, 
-                0 5px 0 #aaa, 
-                0 6px 1px rgba(0,0,0,.1), 
-                0 0 5px rgba(0,0,0,.1), 
-                0 1px 3px rgba(0,0,0,.3), 
-                0 3px 5px rgba(0,0,0,.2), 
-                0 5px 10px rgba(0,0,0,.25), 
-                0 10px 10px rgba(0,0,0,.2), 
-                0 20px 20px rgba(0,0,0,.15);
+                0 1px 0 #cccccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2), 0 20px 20px rgba(0,0,0,.15);
         }
 
-        /* Glassmorphism Cards that Pop */
         .glass-card {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(16px);
@@ -73,38 +59,57 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-top: 1px solid rgba(255, 255, 255, 0.2);
             border-left: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.4s ease;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
         .glass-card:hover {
-            transform: translateY(-15px) scale(1.03);
+            transform: translateY(-10px);
             background: rgba(255, 255, 255, 0.08);
             border-color: rgba(0, 225, 255, 0.5);
             box-shadow: 0 20px 40px rgba(0, 225, 255, 0.2);
         }
 
-        /* Glowing Gradients for Text */
-        .text-glow {
-            background: linear-gradient(to right, #00e1ff, #ff2a5f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 10px rgba(0, 225, 255, 0.4));
-        }
-
-        /* Buttons */
         .btn-mega {
             background: linear-gradient(45deg, #ff2a5f, #ff7b00);
             box-shadow: 0 0 20px rgba(255, 42, 95, 0.5), inset 0 0 10px rgba(255,255,255,0.3);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
         .btn-mega:hover {
             transform: scale(1.05);
             box-shadow: 0 0 40px rgba(255, 42, 95, 0.8), inset 0 0 10px rgba(255,255,255,0.5);
         }
 
-        /* Reveal Animations */
+        /* Carousel Styles */
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            padding-top: 1rem;
+            scrollbar-width: none; /* Firefox */
+            scroll-behavior: smooth;
+        }
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Scroll Buttons */
+        .scroll-btn {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .scroll-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
         .reveal {
             opacity: 0;
             transform: translateY(60px);
@@ -114,43 +119,21 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* Transformation Section Specifics */
-        .transform-box {
-            position: relative;
-            z-index: 1;
-        }
-        .transform-box::before {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            z-index: -1;
-            background: linear-gradient(45deg, #ff2a5f, #00e1ff);
-            border-radius: inherit;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .transform-box:hover::before {
-            opacity: 1;
-            animation: spin 3s linear infinite;
-        }
-        @keyframes spin { 100% { filter: hue-rotate(360deg); } }
-
     </style>
 </head>
 <body class="bg-animated antialiased">
 
-    <!-- Modal Form -->
+    <!-- Modal -->
     <div id="ctaModal" class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
         <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" onclick="closeModal()"></div>
         <div class="relative glass-card border-2 border-accentRed rounded-3xl p-10 max-w-lg w-full mx-4 text-center transform scale-95 transition-transform duration-300" id="modalContent">
             <button onclick="closeModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
             <div class="text-accentRed text-6xl mb-4 animate-bounce"><i class="fa-solid fa-fire"></i></div>
             <h2 class="text-4xl font-black text-white mb-2 uppercase text-3d">10 מקומות בלבד</h2>
-            <p class="text-gray-300 mb-6 text-xl">אנחנו מחפשים איכות, לא כמות. ברגע שהנבחרת מלאה, ההרשמה נסגרת.</p>
+            <p class="text-gray-300 mb-6 text-xl">ההרשמה נסגרת ברגע שהנבחרת מלאה.</p>
             <div class="bg-black/50 border border-gray-700 rounded-2xl p-6 mb-8">
                 <p class="text-white font-bold text-2xl">מחיר השתתפות:</p>
-                <p class="text-6xl font-black text-glow mt-2">800 ₪</p>
+                <p class="text-6xl font-black text-white mt-2 drop-shadow-[0_0_10px_rgba(255,42,95,0.8)]">800 ₪</p>
                 <p class="text-lg text-gray-400 mt-2">השקעה שחוזרת מיד באירוע הראשון.</p>
             </div>
             <a href="https://wa.me/972525624350?text=היי%20אלעזר,%20אני%20רוצה%20את%20המקום%20שלי%20במחנה%20האימונים!" target="_blank" class="block w-full py-5 bg-[#25d366] text-black font-black text-3xl rounded-full hover:bg-[#1ebe57] transition shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-105">
@@ -159,7 +142,7 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <header class="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden pt-20 pb-12">
         <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accentRed/30 rounded-full blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accentBlue/30 rounded-full blur-[120px] pointer-events-none"></div>
@@ -168,68 +151,106 @@
             <div class="inline-block glass-card text-white font-bold px-6 py-2 rounded-full text-lg mb-8 uppercase tracking-widest border border-accentBlue/50">
                 <span class="inline-block w-3 h-3 rounded-full bg-accentRed mr-2 animate-pulse"></span> מיונים לנבחרת הפקות בצפון
             </div>
-            
-            <h1 class="text-7xl md:text-9xl text-3d leading-tight mb-6">
-                להכנס צלם.<br>
-                <span class="text-glow">לצאת מאסטר.</span>
-            </h1>
-            
+            <h1 class="text-7xl md:text-9xl text-3d leading-tight mb-6">להכנס צלם.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-accentBlue to-accentRed drop-shadow-[0_0_10px_rgba(0,225,255,0.5)]">לצאת מאסטר.</span></h1>
             <p class="text-2xl md:text-4xl text-gray-200 font-light mt-8 mb-12 max-w-4xl mx-auto leading-relaxed">
                 יומיים מסיביים מבוססי שטח. בלי תיאוריות משעממות.<br>
                 <b class="text-white font-bold bg-white/10 px-4 py-2 rounded-lg inline-block mt-4">המטרה: שתדע להרוויח אלפי שקלים לאירוע.</b>
             </p>
-            
             <button onclick="openModal()" class="btn-mega text-white font-black text-3xl px-14 py-6 rounded-full uppercase tracking-wider inline-flex items-center gap-4">
                 אני רוצה להיות בנבחרת <i class="fa-solid fa-rocket"></i>
             </button>
         </div>
     </header>
 
-    <!-- The Journey: Before & After -->
-    <section class="py-24 px-4 relative z-10">
+    <!-- Showcase Section (Carousels) -->
+    <section class="py-24 px-4 relative z-10 border-t border-white/10 bg-black/40">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16 reveal">
-                <h2 class="text-5xl md:text-7xl font-black text-white text-3d mb-4">איך נכנסים <span class="text-accentRed">VS</span> איך יוצאים</h2>
-                <p class="text-2xl text-gray-400">הטרנספורמציה שתעבור ביומיים הקרובים</p>
+                <h2 class="text-5xl md:text-7xl font-black text-white text-3d mb-4">מדברים בתוצאות</h2>
+                <p class="text-2xl text-gray-400">ככה נראה הסטנדרט של ההפקות שלנו בשטח.</p>
             </div>
 
-            <div class="flex flex-col lg:flex-row items-stretch justify-center gap-10">
+            <!-- Carousel 1: Video & Podcasts (16:9) -->
+            <div class="relative mb-20 reveal">
+                <h3 class="text-3xl font-bold text-accentBlue mb-6 pr-4">הפקות וידאו, קליפים ופודקאסטים</h3>
+                <button onclick="scrollCarousel('videoCarousel', -1)" class="scroll-btn absolute right-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 mr-2"><i class="fa-solid fa-chevron-right"></i></button>
+                <button onclick="scrollCarousel('videoCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
                 
-                <!-- BEFORE -->
-                <div class="flex-1 glass-card transform-box rounded-3xl p-10 reveal text-center flex flex-col items-center">
-                    <div class="w-24 h-24 bg-gray-800 rounded-full flex items-center justify-center text-4xl text-gray-500 mb-6 border-4 border-gray-600">
-                        <i class="fa-solid fa-user-clock"></i>
+                <div id="videoCarousel" class="carousel-container px-14">
+                    <div class="carousel-item w-[85vw] md:w-[600px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/ugRk8bF37fU" allowfullscreen></iframe></div>
                     </div>
-                    <h3 class="text-4xl font-bold text-gray-300 mb-6 uppercase">נקודת הפתיחה</h3>
-                    <ul class="text-xl text-gray-400 space-y-4 text-right w-full font-medium">
-                        <li><i class="fa-solid fa-xmark text-red-500 ml-2"></i> יודע לצלם, אבל מרגיש חסר ביטחון מול לקוחות גדולים.</li>
-                        <li><i class="fa-solid fa-xmark text-red-500 ml-2"></i> מסתבך עם כבלים, HDMI/SDI וסנכרון תמונה וקול.</li>
-                        <li><i class="fa-solid fa-xmark text-red-500 ml-2"></i> סאונד באירוע תמיד גורם לך לדאגות.</li>
-                        <li><i class="fa-solid fa-xmark text-red-500 ml-2"></i> לא בטוח איך לתמחר את עצמך באלפי שקלים.</li>
-                        <li><i class="fa-solid fa-xmark text-red-500 ml-2"></i> מחפש את "הוואו" בתמונה ולא תמיד מוצא.</li>
-                    </ul>
-                </div>
-
-                <!-- ARROW -->
-                <div class="hidden lg:flex items-center justify-center text-accentBlue text-7xl reveal">
-                    <i class="fa-solid fa-angles-left animate-pulse"></i>
-                </div>
-
-                <!-- AFTER -->
-                <div class="flex-1 glass-card transform-box rounded-3xl p-10 reveal text-center flex flex-col items-center border-accentBlue/50" style="transition-delay: 200ms;">
-                    <div class="w-24 h-24 bg-accentBlue/20 rounded-full flex items-center justify-center text-4xl text-accentBlue mb-6 border-4 border-accentBlue shadow-[0_0_30px_rgba(0,225,255,0.5)]">
-                        <i class="fa-solid fa-crown"></i>
+                    <div class="carousel-item w-[85vw] md:w-[600px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/yTSocS6hlcM" allowfullscreen></iframe></div>
                     </div>
-                    <h3 class="text-4xl font-black text-white mb-6 uppercase text-glow">התוצאה הסופית</h3>
-                    <ul class="text-xl text-white space-y-4 text-right w-full font-bold">
-                        <li><i class="fa-solid fa-check text-green-400 ml-2"></i> <span class="text-accentBlue">שולט בסט:</span> מנהל אירוע ומולטי-קאם בלי למצמץ.</li>
-                        <li><i class="fa-solid fa-check text-green-400 ml-2"></i> <span class="text-accentBlue">מאסטר סאונד ותאורה:</span> יודע לייצר איכות אולפן בשטח.</li>
-                        <li><i class="fa-solid fa-check text-green-400 ml-2"></i> <span class="text-accentBlue">בימוי:</span> מוציא פוזות וסטילס של שער מגזין מכל לקוח.</li>
-                        <li><i class="fa-solid fa-check text-green-400 ml-2"></i> <span class="text-accentBlue">פרימיום:</span> עורך מולטימדיה במהירות ודורש אלפי שקלים.</li>
-                        <li><i class="fa-solid fa-check text-green-400 ml-2"></i> <span class="text-accentBlue">עבודה:</span> מקבל הזדמנות להיכנס לנבחרת ההפקות שלנו!</li>
-                    </ul>
+                    <div class="carousel-item w-[85vw] md:w-[600px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/kBlbvvokQas" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[85vw] md:w-[600px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/Amd5shNDpLk" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[85vw] md:w-[600px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/9d52mO8TFik" allowfullscreen></iframe></div>
+                    </div>
                 </div>
+            </div>
 
+            <!-- Carousel 2: Shorts / Social (9:16) -->
+            <div class="relative mb-20 reveal">
+                <h3 class="text-3xl font-bold text-accentRed mb-6 pr-4">סושיאל שורף מסכים</h3>
+                <button onclick="scrollCarousel('shortsCarousel', -1)" class="scroll-btn absolute right-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 mr-2"><i class="fa-solid fa-chevron-right"></i></button>
+                <button onclick="scrollCarousel('shortsCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
+                
+                <div id="shortsCarousel" class="carousel-container px-14">
+                    <!-- Iterating over the shorts provided -->
+                    <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/oT5veXtaS5Y" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/226RtnZ0_YU" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/9JOXcrCVzto" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/lg2_7CvAbYk" allowfullscreen></iframe></div>
+                    </div>
+                    <div class="carousel-item w-[60vw] md:w-[320px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-black rounded-xl overflow-hidden aspect-[9/16]"><iframe class="w-full h-full" src="https://www.youtube.com/embed/qDeFGyxUM1Q" allowfullscreen></iframe></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel 3: Local Images (From the Folder) -->
+            <div class="relative reveal">
+                <h3 class="text-3xl font-bold text-white mb-6 pr-4"><i class="fa-solid fa-camera-retro text-accentRed mr-2 ml-2"></i>גלריית תמונות מהשטח</h3>
+                <p class="text-gray-400 mb-4 pr-4">הצצה אל מאחורי הקלעים ורמת הגימור של הסטילס שלנו.</p>
+                <button onclick="scrollCarousel('imagesCarousel', -1)" class="scroll-btn absolute right-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 mr-2"><i class="fa-solid fa-chevron-right"></i></button>
+                <button onclick="scrollCarousel('imagesCarousel', 1)" class="scroll-btn absolute left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center text-2xl -translate-y-1/2 ml-2"><i class="fa-solid fa-chevron-left"></i></button>
+                
+                <div id="imagesCarousel" class="carousel-container px-14">
+                    <!-- Image Cards pointing to the 'images' folder you will create -->
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/1.jpg" alt="הפקת שטח 1" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/2.jpg" alt="הפקת שטח 2" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516224498413-84ecf3a1e7fc?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/3.jpg" alt="הפקת שטח 3" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                    <div class="carousel-item w-[75vw] md:w-[450px] glass-card rounded-2xl overflow-hidden p-2">
+                        <div class="bg-gray-900 rounded-xl overflow-hidden aspect-[4/3] relative">
+                            <img src="images/4.jpg" alt="הפקת שטח 4" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop';">
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -240,82 +261,22 @@
             <div class="text-center mb-20 reveal">
                 <h2 class="text-6xl md:text-8xl font-black text-3d mb-6 uppercase text-white">מה בדיוק נלמד?</h2>
                 <div class="w-48 h-2 bg-gradient-to-r from-accentBlue to-accentRed mx-auto rounded-full mb-6"></div>
-                <p class="text-2xl text-gray-300">10 שיעורי קצה מעשיים - מציוד ועד ניהול לקוח.</p>
             </div>
-
-            <!-- Grid of Popping Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Card 1 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center">
-                    <div class="text-6xl mb-6 text-accentBlue drop-shadow-[0_0_15px_rgba(0,225,255,0.8)]"><i class="fa-solid fa-satellite-dish"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">01. הקמת הסט</h3>
-                    <p class="text-lg text-gray-400 font-medium">ניהול אופרציית שידור חי, חיבורי מולטי-קאם, SDI מול HDMI, עבודה מול נתבים ומניעת קריסות בלייב.</p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 100ms;">
-                    <div class="text-6xl mb-6 text-accentRed drop-shadow-[0_0_15px_rgba(255,42,95,0.8)]"><i class="fa-solid fa-crop-simple"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">02. קומפוזיציה ומבנה</h3>
-                    <p class="text-lg text-gray-400 font-medium">הבנת שפת המצלמה. איך בונים פריים שמספר סיפור, וההבדל בין קולנועי אופקי לחיתוך ורטיקלי לסושיאל.</p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 200ms;">
-                    <div class="text-6xl mb-6 text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.8)]"><i class="fa-solid fa-sun"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">03. אפקט הוואו והתאורה</h3>
-                    <p class="text-lg text-gray-400 font-medium">משחקי עומק שדה וצמצמים, שליטה בתאורה טבעית ומלאכותית, ואיך להוציא חומרים עוצרי נשימה.</p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center">
-                    <div class="text-6xl mb-6 text-accentBlue drop-shadow-[0_0_15px_rgba(0,225,255,0.8)]"><i class="fa-solid fa-camera"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">04. מאסטר בסטילס</h3>
-                    <p class="text-lg text-gray-400 font-medium">איך לביים לקוחות. סודות העמדה (Posing), הוצאת הבעות פנים טבעיות, רעיונות חדשים לזוויות, והקפאת הרגע.</p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 100ms;">
-                    <div class="text-6xl mb-6 text-accentRed drop-shadow-[0_0_15px_rgba(255,42,95,0.8)]"><i class="fa-solid fa-video"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">05. וידאו וקליפים</h3>
-                    <p class="text-lg text-gray-400 font-medium">לספר סיפור בתנועה. עבודה נכונה עם גימבל, תנועות מצלמה שמייצרות דרמה, ואינסרטים לעריכה גבוהה.</p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 200ms;">
-                    <div class="text-6xl mb-6 text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]"><i class="fa-solid fa-headphones"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">06. סאונד קריסטלי</h3>
-                    <p class="text-lg text-gray-400 font-medium">נק-משדר, מיקרופון בום, ואיך לוודא שפס הקול נכנס נקי ומוכן לעריכה ללא רעשי רקע הרסניים.</p>
-                </div>
-
-                <!-- Card 7 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center">
-                    <div class="text-6xl mb-6 text-accentBlue drop-shadow-[0_0_15px_rgba(0,225,255,0.8)]"><i class="fa-solid fa-microphone-lines"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">07. הפקת פודקאסטים</h3>
-                    <p class="text-lg text-gray-400 font-medium">ניהול סט פודקאסט מקצועי. זוויות צילום מראיין-מרואיין, סנכרון ריבוי מצלמות, ואווירה אינטימית מול עדשה.</p>
-                </div>
-
-                <!-- Card 8 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 100ms;">
-                    <div class="text-6xl mb-6 text-accentRed drop-shadow-[0_0_15px_rgba(255,42,95,0.8)]"><i class="fa-solid fa-users-rays"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">08. ניהול אירוע ולקוח</h3>
-                    <p class="text-lg text-gray-400 font-medium">הפסיכולוגיה של האירוע. לכוון ראיון בשטח, לשאול שאלות מדויקות, ולחלץ חומרי גלם טבעיים ואותנטיים.</p>
-                </div>
-
-                <!-- Card 9 -->
-                <div class="glass-card rounded-3xl p-8 reveal text-center" style="transition-delay: 200ms;">
-                    <div class="text-6xl mb-6 text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,0.8)]"><i class="fa-solid fa-laptop-file"></i></div>
-                    <h3 class="text-3xl font-black mb-4 text-white">09. עריכה וויראליות</h3>
-                    <p class="text-lg text-gray-400 font-medium">קצב עריכה נכון, חיתוכים לסושיאל, יסודות תיקוני צבע (Color Grading), וסגירת סרטון שמייצר צפיות.</p>
-                </div>
-
-                <!-- BIG Final Card spans the row -->
+                <!-- 10 Modules remain the same structure as previous for brevity -->
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentBlue"><i class="fa-solid fa-satellite-dish"></i></div><h3 class="text-3xl font-black mb-4 text-white">01. הקמת הסט</h3><p class="text-lg text-gray-400 font-medium">ניהול אופרציית שידור חי, חיבורי מולטי-קאם, עבודה מול נתבים.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentRed"><i class="fa-solid fa-crop-simple"></i></div><h3 class="text-3xl font-black mb-4 text-white">02. קומפוזיציה</h3><p class="text-lg text-gray-400 font-medium">הבנת שפת המצלמה. איך בונים פריים שמספר סיפור והבדלי חיתוכים לסושיאל.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-yellow-400"><i class="fa-solid fa-sun"></i></div><h3 class="text-3xl font-black mb-4 text-white">03. אפקט הוואו</h3><p class="text-lg text-gray-400 font-medium">משחקי עומק שדה, שליטה בתאורה, ואיך להוציא חומרים עוצרי נשימה.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentBlue"><i class="fa-solid fa-camera"></i></div><h3 class="text-3xl font-black mb-4 text-white">04. מאסטר בסטילס</h3><p class="text-lg text-gray-400 font-medium">סודות העמדה, הוצאת הבעות פנים טבעיות, רעיונות חדשים לזוויות.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentRed"><i class="fa-solid fa-video"></i></div><h3 class="text-3xl font-black mb-4 text-white">05. וידאו וקליפים</h3><p class="text-lg text-gray-400 font-medium">עבודה נכונה עם גימבל, תנועות מצלמה שמייצרות דרמה.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-purple-500"><i class="fa-solid fa-headphones"></i></div><h3 class="text-3xl font-black mb-4 text-white">06. סאונד קריסטלי</h3><p class="text-lg text-gray-400 font-medium">נק-משדר, בום, ואיך לוודא שפס הקול נכנס נקי ומוכן לעריכה.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentBlue"><i class="fa-solid fa-microphone-lines"></i></div><h3 class="text-3xl font-black mb-4 text-white">07. הפקת פודקאסטים</h3><p class="text-lg text-gray-400 font-medium">ניהול סט פודקאסט, זוויות צילום, סנכרון ריבוי מצלמות.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-accentRed"><i class="fa-solid fa-users-rays"></i></div><h3 class="text-3xl font-black mb-4 text-white">08. ניהול אירוע</h3><p class="text-lg text-gray-400 font-medium">הפסיכולוגיה של האירוע, לשאול שאלות מדויקות, ולחלץ חומרי גלם טבעיים.</p></div>
+                <div class="glass-card rounded-3xl p-8 reveal text-center"><div class="text-6xl mb-6 text-green-400"><i class="fa-solid fa-laptop-file"></i></div><h3 class="text-3xl font-black mb-4 text-white">09. עריכה וויראליות</h3><p class="text-lg text-gray-400 font-medium">קצב עריכה נכון, חיתוכים לסושיאל, יסודות תיקוני צבע.</p></div>
                 <div class="glass-card rounded-3xl p-10 reveal text-center md:col-span-2 lg:col-span-3 border-2 border-accentRed bg-accentRed/5">
-                    <div class="text-7xl mb-6 text-accentRed drop-shadow-[0_0_20px_rgba(255,42,95,1)]"><i class="fa-solid fa-bomb"></i></div>
-                    <h3 class="text-4xl md:text-5xl font-black mb-6 text-white text-3d">10. סימולציית אקסטרים בשטח</h3>
-                    <p class="text-2xl text-gray-300 font-medium max-w-4xl mx-auto">
-                        המבחן האמיתי: השקת מפלגה ומסיבת עיתונאים מלאה! עבודה תחת לחץ זמן, מעבר מהיר מפורטרטים לוידאו מתגלגל, ויצירת קליפים תוך כדי תנועה. מי ששורד את זה - מוכן להכל.
-                    </p>
+                    <div class="text-7xl mb-6 text-accentRed"><i class="fa-solid fa-bomb"></i></div>
+                    <h3 class="text-4xl font-black mb-6 text-white text-3d">10. סימולציית אקסטרים בשטח</h3>
+                    <p class="text-2xl text-gray-300 font-medium max-w-4xl mx-auto">המבחן האמיתי: השקת מפלגה ומסיבת עיתונאים מלאה! עבודה תחת לחץ זמן, ויצירת קליפים תוך כדי תנועה.</p>
                 </div>
             </div>
         </div>
@@ -324,27 +285,17 @@
     <!-- Instructors -->
     <section class="py-24 px-4 relative z-10 bg-black/50 backdrop-blur-md border-y border-white/10">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-5xl md:text-7xl font-black uppercase text-3d text-white">מי המאסטרים?</h2>
-            </div>
-
+            <div class="text-center mb-16 reveal"><h2 class="text-5xl md:text-7xl font-black uppercase text-3d text-white">מי המאסטרים?</h2></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <div class="glass-card p-12 rounded-3xl reveal flex flex-col items-center text-center">
-                    <div class="w-40 h-40 rounded-full bg-accentRed/20 border-4 border-accentRed shadow-[0_0_30px_rgba(255,42,95,0.5)] mb-8 flex items-center justify-center text-5xl text-white">א.ר</div>
                     <h3 class="text-4xl font-black text-white mb-2">אלעזר ריגר</h3>
                     <div class="text-accentRed font-bold text-xl mb-6">מנהל הפקות פרימיום, וידאו וסטילס</div>
-                    <p class="text-gray-300 text-lg leading-relaxed">
-                        8 שנים של ניסיון קשוח בשטח. מאות אירועים, שידורים חיים, הפקות בסביבת ריבוי מצלמות וניהול אירועים מורכבים בחיפה ובצפון. מומחה למערכות קצה מתקדמות (מ-Sony A7R V ועד FX30 ומערכות רחפנים וייצוב של DJI). מביא סטנדרט חסר פשרות.
-                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">8 שנים של ניסיון בשטח. מאות אירועים, שידורים חיים, הפקות בחיפה ובצפון. מומחה למערכות קצה (מ-Sony A7R V ועד FX30 ומערכות רחפנים וייצוב של DJI). מביא סטנדרט חסר פשרות.</p>
                 </div>
-
-                <div class="glass-card p-12 rounded-3xl reveal flex flex-col items-center text-center" style="transition-delay: 200ms;">
-                    <div class="w-40 h-40 rounded-full bg-accentBlue/20 border-4 border-accentBlue shadow-[0_0_30px_rgba(0,225,255,0.5)] mb-8 flex items-center justify-center text-5xl text-white">י.א</div>
+                <div class="glass-card p-12 rounded-3xl reveal flex flex-col items-center text-center">
                     <h3 class="text-4xl font-black text-white mb-2">ישי אליהו</h3>
                     <div class="text-accentBlue font-bold text-xl mb-6">במאי, מפיק ומומחה תוכן</div>
-                    <p class="text-gray-300 text-lg leading-relaxed">
-                        המוח שמאחורי הבימוי והסטוריטלינג. ישי מביא איתו ניסיון עשיר בהבנת מסך וסושיאל. ילמד אתכם איך לדובב מרואיינים, להבין את הפסיכולוגיה של המצולם, ולהפוך חומר טכני מדויק ליצירת מופת שמרגשת את הלקוח (ואת הקהל שלו).
-                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">המוח שמאחורי הבימוי והסטוריטלינג. מביא ניסיון עשיר בהבנת מסך וסושיאל. ילמד אתכם איך לדובב מרואיינים ולהפוך חומר טכני מדויק ליצירת מופת שמרגשת את הלקוח.</p>
                 </div>
             </div>
         </div>
@@ -355,11 +306,9 @@
         <div class="max-w-5xl mx-auto reveal">
             <h2 class="text-7xl md:text-9xl font-black text-white mb-6 uppercase text-3d">הנבחרת מחכה</h2>
             <p class="text-3xl text-gray-300 mb-12 font-medium">800 ₪ בלבד. 10 מקומות. יום אימון שמשנה קריירה.</p>
-            
             <button onclick="openModal()" class="btn-mega text-white font-black text-4xl px-16 py-8 rounded-full uppercase tracking-widest hover:scale-110 transition-transform duration-300 shadow-[0_0_50px_rgba(255,42,95,0.8)]">
                 סגור לי מקום עכשיו!
             </button>
-            <p class="mt-10 text-gray-400 font-bold text-2xl">וואטסאפ אישי לאלעזר: <a href="tel:0525624350" class="text-white hover:text-accentBlue transition ml-2 tracking-wider">052-562-4350</a></p>
         </div>
     </section>
 
@@ -369,10 +318,7 @@
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
+                if (elementTop < windowHeight - 100) { reveals[i].classList.add("active"); }
             }
         }
         window.addEventListener("scroll", reveal);
@@ -394,9 +340,16 @@
             modal.classList.add('opacity-0');
             modalContent.classList.remove('scale-100');
             modalContent.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        // JS Logic for the Carousels scrolling
+        function scrollCarousel(containerId, direction) {
+            const container = document.getElementById(containerId);
+            // Scroll amount based on container width
+            const scrollAmount = window.innerWidth > 768 ? 600 : 300; 
+            // In RTL, left scroll behaves backwards in standard JS, so we multiply by -1 for RTL logic
+            container.scrollBy({ left: direction * scrollAmount * -1, behavior: 'smooth' });
         }
     </script>
 </body>
